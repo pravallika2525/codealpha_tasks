@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Gallery</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f6f8fa;
+      margin: 0;
+      min-height: 100vh;
+   
+  -ms-overflow-style: none;  
+  scrollbar-width: none;     
+  overflow-y: scroll;        
+}
+
+body::-webkit-scrollbar {
+  display: none; }
+   
+    
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("https://www.pixelstalk.net/wp-content/uploads/images5/Cute-Purple-Wallpaper-Free-Download.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px); 
+      z-index: -1;
+      transform: scale(1.05); 
+    }
+    h2 {
+      text-align: center;
+      margin: 30px 0 16px;
+      font-size: 2em;
+      color: #000000;
+      letter-spacing: 1px;
+    }
+    .gallery-filter {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .filter-item {
+      background: #fff;
+      border: 1px solid #d1cdcd;
+      padding: 8px 18px;
+      margin: 5px;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .filter-item.active,
+    .filter-item:hover {
+      background: #b61ec4;
+      color: #fff;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 90vw;
+      margin: 0 auto 40px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 15px #2170b315;
+      transition: all 0.5s ease-in-out;
+      border: solid 1px black;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+    .hide {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>𝕴𝖒𝖆𝖌𝖊 𝕲𝖆𝖑𝖑𝖊𝖗𝖞</h2>
+
+  
+  <div class="gallery-filter">
+    <button class="filter-item active" data-filter="all">All</button>
+    <button class="filter-item" data-filter="nature">Nature</button>
+    <button class="filter-item" data-filter="cute">Cute</button>
+    <button class="filter-item" data-filter="space">Space</button>
+    <button class="filter-item" data-filter="cartoon">Cartoon</button>
+    <button class="filter-item" data-filter="food">Food</button>
+  </div>
+
+ 
+  <div class="gallery" id="gallery">
+   
+    <!--nature-->
+    <div class="gallery-item nature show">
+        <img src="https://m.media-amazon.com/images/I/71RWw4rR6LL._UF894,1000_QL80_.jpg" alt="Nature" />
+      </div>
+       <div class="gallery-item nature show">
+        <img src="https://5.imimg.com/data5/SELLER/Default/2023/7/330483018/UU/FJ/LO/6461830/nature-wallpaper.jpg" alt="Nature" />
+      </div>
+       <div class="gallery-item nature show">
+        <img src="https://m.media-amazon.com/images/I/719-U0J0F-L._UF1000,1000_QL80_.jpg" alt="Nature" />
+      </div>
+       <div class="gallery-item nature show">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/053/003/435/small_2x/glowing-red-succulent-plant-in-dark-nature-photo.jpg" alt="Nature" />
+      </div>
+      <div class="gallery-item nature show">
+        <img src="https://media.istockphoto.com/id/1403500817/photo/the-craggies-in-the-blue-ridge-mountains.jpg?s=612x612&w=0&k=20&c=N-pGA8OClRVDzRfj_9AqANnOaDS3devZWwrQNwZuDSk=" alt="Nature" />
+      </div>
+      <div class="gallery-item nature show">
+        <img src="https://media.istockphoto.com/id/1550071750/photo/green-tea-tree-leaves-camellia-sinensis-in-organic-farm-sunlight-fresh-young-tender-bud.jpg?s=612x612&w=0&k=20&c=RC_xD5DY5qPH_hpqeOY1g1pM6bJgGJSssWYjVIvvoLw=" alt="Nature" />
+      </div>
+       <div class="gallery-item nature show">
+        <img src="https://www.lademeureduparc.fr/wp-content/uploads/2024/08/Un-jardin-californien-sacre-plus-beau-du-monde-par-les-internautes.png" alt="Nature" />
+      </div>
+       <div class="gallery-item nature show">
+        <img src="https://cdn.pixabay.com/video/2022/04/17/114144-700585486_tiny.jpg" alt="">
+      </div>
+       <div class="gallery-item nature show">
+       <img src="https://nt.global.ssl.fastly.net/binaries/content/gallery/website/national/library/our-cause/on-the-shore-borrowdale-and-derwent-water-1518851.jpg?auto=webp&width=767&crop=16:9&dpr=2%202x" alt="">
+       </div>
+       <div class="gallery-item nature show">
+       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ-wKzIUPtGcUvsOcGQObs4JPBSj-eeTJru01_bDV6I74oXK3m-x5r5FGRI-PUJhtrM4k&usqp=CAU" alt="">
+       </div>
+       <div class="gallery-item nature show">
+       <img src="https://static.vecteezy.com/system/resources/thumbnails/049/112/387/small/landscape-beautiful-emerald-beach-and-sunset-free-photo.jpg" alt="">
+      </div>
+       <div class="gallery-item nature show">
+       <img src="https://wallpapers.com/images/hd/nature-landscape-pictures-hg4ndx87jp1rsvth.jpg" alt="">
+       </div>
+       <div class="gallery-item nature show">
+       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSL7scUJSHXLfUV8lizIwt-QvA7wGyOynJ_Mw&s" alt="">
+      </div>
+       <div class="gallery-item nature show">
+        <img src="https://m.media-amazon.com/images/I/71SiLxdQ0jL._UF1000,1000_QL80_.jpg" alt="Nature" />
+      </div>
+       <div class="gallery-item nature show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTochkwleczujbKn9vD6Tmwqo1pQPn06pJmng&s" alt="Nature" />
+      </div>
+       <div class="gallery-item nature show">
+        <img src="https://m.media-amazon.com/images/I/71Xu66Nem-L._UF1000,1000_QL80_.jpg" alt="Nature" />
+      </div>
+       <div class="gallery-item nature show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqji6bH_-zsCkfxCwyCRO5RXxiw9qTxrZNOQ&s">
+        </div>
+       <div class="gallery-item nature show">
+        <img src="https://www.travelandleisure.com/thmb/Z6XGwXju9LHti6QeGeRG2iz7BTk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/japan-BEAUTCONT1021-7d58a9021f7e42fba9ca617ad668fc81.jpg" alt="Nature" />
+      </div>
+    
+    <!--cartoon-->
+   <div class="gallery-item cartoon show">
+        <img src="https://m.media-amazon.com/images/I/61ewR1JDGQL._UF894,1000_QL80_.jpg" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://wallpapers.com/images/featured/cartoon-pictures-q3hxkk0gmw6vnivj.jpg" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://i0.wp.com/www.toonsmag.com/wp-content/uploads/2023/09/IMG_6086.jpeg" alt="Cartoon" />
+      </div>
+     
+      <div class="gallery-item cartoon show">
+        <img src="https://static0.colliderimages.com/wordpress/wp-content/uploads/2025/04/the-10-most-iconic-90s-cartoon-characters-ranked.jpg" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUombraeBHGWuq_9eaJzm_ImmoTBihdKkKQg&s" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://photos.smugmug.com/Video/Tom-and-Jerry/Making-Tom-Jerry-Hanna-Barbera/i-GvL8jTn/1/SCxG3DSHnrxpwwd8TXn6Xz7dKcMSCRRs8G8D2s5X/XL/Tom-and-Jerry-XL.jpg" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/035/213/559/small_2x/ai-generated-a-watercolored-bright-serene-image-of-a-traditional-bahay-kubo-ai-generated-free-photo.jpg" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://i.ytimg.com/vi/4F2orESbt-o/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBvYKgkjIjJSU8iy2HNsN2q1-gsyg" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://nexusrenodecor.com/cdn/shop/products/product-image-1880111529.jpg?v=1650246949&width=250" alt="Cartoon" />
+      </div>
+       <div class="gallery-item cartoon show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5d4VOWYIoc8J1uIou-c18UmaGROJNIP5Np-5XmQdhzRUd5InpTh25_C14wpzn3Yk4JHA&usqp=CAU" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://pyxis.nymag.com/v1/imgs/8a1/79b/08f76e1623a5e53872294f49169210d20f-disney-animation-lede.rhorizontal.w700.jpg" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhnigdJrv9AKZObFnRz_XklTnP4gRwZY_t0aG-le1AIdVmu2rdsXvx8p-5EJJ2fX-ufUo&usqp=CAU" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThFbiPmXT3nq9xODRbHiGTcrjDUkAbh21vTA5Boa3NLmMqEpjeuZVq7PYA-GtnGMBqjmM&usqp=CAU" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDSLF1a9BVtCqU0qco0BLQkChoiDFhzVdGajc3FllV7w1FGXhfBKLhBqONH7ZP40pWUcA&usqp=CAU" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://m.media-amazon.com/images/I/61AbHD-RGtL.jpg" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://i.ytimg.com/vi/7LgOH9tcRB8/maxresdefault.jpg" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYmsKqr1mXSPgBH_zzscsCK_77z1N3eMymYg&s" alt="Cartoon" />
+      </div>
+      <div class="gallery-item cartoon show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKP8NbIBEXyZBC-8FBKh6mE2CCIxbasv_gcilbUkxw0xkSXL7L-qb46kaFmp416a28YAg&usqp=CAU" alt="Cartoon" />
+      </div>
+   
+      <!--cute-->
+     <div class="gallery-item cute show">
+        <img src="https://wallpapercat.com/w/full/6/8/f/5815186-3840x2160-desktop-hd-cute-4k-wallpaper-photo.jpg" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://www.pixelstalk.net/wp-content/uploads/images6/Cute-Wallpaper-Aesthetic-Wallpaper-Chibi-Cute-1.jpg" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://i.pinimg.com/736x/c6/51/27/c6512719822a6d2f96e097f313017fb7.jpg" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://i.pinimg.com/736x/e0/a6/1a/e0a61ae0e4c63220dc3681c8fdb0c463.jpg" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://img.freepik.com/free-vector/red-hand-drawn-cherry-seamless-pattern-pink-social-template_53876-116104.jpg?semt=ais_hybrid&w=740&q=80" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpd7B32c9UhkNb4xg4OJV93r6luwkuCX9zvg&s" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://cdn.wallpapersafari.com/51/39/nAVY0G.jpg" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://marketplace.canva.com/EAFZDia7G8A/1/0/1600w/canva-pink-purple-gradient-aesthetic-motivational-quote-desktop-wallpaper-XSL-CtMKgjg.jpg" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://kawaiihoshi.com/wp-content/uploads/2023/02/cinnamoroll-wallpaper-party-kawaii-hoshi-desktop-438x246.jpg" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAR9LSRzg_cMOke0S7MrPONmV4fu4dE2nysr5uDbjgkfF5bJgbx_eDt75sKt7NFzWK3p0&usqp=CAU" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://marketplace.canva.com/EAGBzICL4nk/1/0/1600w/canva-pink-and-blue-cute-desktop-wallpaper-EQcU9lTQ_-Q.jpg" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://4kwallpapers.com/images/walls/thumbs_2t/21040.png" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://wallpapercave.com/wp/wp11451149.jpg" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://cdn.wallpapersafari.com/17/42/5fWnBc.jpg" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhIBo3No-3O_NL3nvFwu4dR1NjtycshqvKYw&s" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm7YaZ23UH9MecE4rLwp2IEe8JXlSpOLDQMXIVfN1JvhGFBK_yMpqS6qxQ6w1JlojHB0k&usqp=CAU" alt="Cute" />
+      </div>
+      <div class="gallery-item cute show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0oASdvkWdRj9Aa9xFUzuP1Nbn7pQeu6fqjZ48zjgARkTEaRigncD-47uWNaQnoXKw0BQ&usqp=CAU" alt="Cute" />
+      </div>
+      
+      <div class="gallery-item cute show">
+        <img src="https://wallpapers.com/images/hd/reminder-cute-pc-wallpaper-idea-2m8abkpn1e2xo59v.jpg" alt="Cute" />
+      </div>
+    
+    <!--space-->
+     <div class="gallery-item space show">
+        <img src="https://wallpapers.com/images/hd/space-desktop-background-7bex8hcrwm336602.jpg" alt="Space" />
+      </div>
+      <div class="gallery-item space show">
+        <img src="https://wallpapers.com/images/featured/space-sjryfre8k8f6i3ge.jpg" alt="Space" />
+      </div>
+        <div class="gallery-item space show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoNdWDbdt4Zs8Dod9VShbjVvsEvh5LYpmoxIxpBfQXeMn7-aEi_Vi29BDryqflQ562u0U&usqp=CAU" alt="Space" />
+      </div>
+       <div class="gallery-item space show">
+        <img src="https://blog.gale.com/wp-content/uploads/2024/07/iStock-1693812103.jpg" alt="Space" />
+      </div>
+        <div class="gallery-item space show">
+        <img src="https://img.freepik.com/free-photo/ultra-detailed-nebula-abstract-wallpaper-4_1562-749.jpg" alt="Space" />
+      </div>
+       <div class="gallery-item space show">
+        <img src="https://cdn.mos.cms.futurecdn.net/tRAoUxCFZBa5F5yXEpgWmG.jpg" alt="Space" />
+      </div>
+        <div class="gallery-item space show">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/050/393/307/small/a-breathtaking-view-of-the-cosmos-revealing-the-secrets-of-moon-and-planets-photo.jpg" alt="Space" />
+      </div>
+       <div class="gallery-item space show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2HLr4wm55yrCl03S6CvW4EhIsd0LnUENJC_S3O2rKlAsbYam8UweKxIf2I_Vt5xX6qlw&usqp=CAU" alt="Space" />
+      </div>
+        <div class="gallery-item space show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDOkLJO2CJJ0zAJDv4um7SrzC888pEgr_cmoBS6X6Be2geGVTmGjZ2EDyhnBxfOxuXXdE&usqp=CAU" alt="Space" />
+      </div>
+       <div class="gallery-item space show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJWNMk2vTB3WfCxVD1bWPYMbyPhXDyFd1qxSPf6fniZvzwXDWW8rAqGiwtoaL5T4i7pyw&usqp=CAU" alt="Space" />
+      </div>
+        <div class="gallery-item space show">
+        <img src="https://cdn.mos.cms.futurecdn.net/v2/t:0,l:350,cw:2100,ch:1575,q:80,w:2100/v5n22xGyNNHLzSnSArbrVH.jpg" alt="Space" />
+      </div>
+       <div class="gallery-item space show">
+        <img src="https://media.springernature.com/w735h400/nature-cms/uploads/cms/pages/34017/top_item_image/npj_space_Exploration_Homepage_Hero-6cbd659e40588b0fdb5ba432839cd8dc.jpg" alt="Space" />
+      </div>
+        <div class="gallery-item space show">
+        <img src="https://assets.aboutamazon.com/dims4/default/d8ba3ac/2147483647/strip/false/crop/1192x671+0+0/resize/1192x671!/quality/90/?url=https%3A%2F%2Famazon-blogs-brightspot.s3.amazonaws.com%2F52%2F9a%2F43f6211a4c6a9143818285879e5a%2Faws-space-accelerator-in.jpg" alt="Space" />
+      </div>
+       <div class="gallery-item space show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrXPvq81SBgANfKLmIk6aP2EDp6bF2uy9_cVYkrDE8KQMju0tJERN_AZeyd6xM67YvTUw&usqp=CAU" alt="Space" />
+      </div>
+        <div class="gallery-item space show">
+        <img src="https://st2.depositphotos.com/1011081/9445/i/450/depositphotos_94458896-stock-photo-high-resolution-images-presents-planets.jpg" alt="Space" />
+      </div>
+       <div class="gallery-item space show">
+        <img src="https://media.istockphoto.com/id/1298997952/photo/3d-rendered-galaxy-space-scene-with-planets.jpg?s=612x612&w=0&k=20&c=Hz4UL_ISPT4JEsg44DUk8awjNEBynzUUfNQ2RB5jtOg=" alt="Space" />
+      </div>
+        <div class="gallery-item space show">
+        <img src="https://media.istockphoto.com/id/865884812/photo/science-fiction-space-wallpaper-incredibly-beautiful-planets-galaxies-dark-and-cold-beauty-of.jpg?s=612x612&w=0&k=20&c=JI6MmXNSCDKpnbLJNjbHX-QE1okdAJG2kY_W8UWmDIE=" alt="Space" />
+      </div>
+       <div class="gallery-item space show">
+        <img src="https://t3.ftcdn.net/jpg/01/05/67/72/360_F_105677222_ZmfqeEA132PwExugSl0oC269YDUSv13L.jpg" alt="Space" />
+      </div>
+       
+
+      <!--food-->
+      <div class="gallery-item food show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3_HgQfLQcMqOZSxqVDTI-QZxTRbGqledr6Ledn3E90a06fvn4WR9-qa8R1OdPpGhMJU4&usqp=CAU" alt="Nature" />
+      </div>
+       <div class="gallery-item food show">
+        <img src="https://restaurantindia.s3.ap-south-1.amazonaws.com/s3fs-public/2022-03/Menu.jpg" alt="Nature" />
+      </div>
+<div class="gallery-item food show">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/030/324/495/small/the-national-dish-of-india-tandoori-chicken-dish-close-up-generative-ai-photo.jpg" alt="Nature" />
+      </div>
+       <div class="gallery-item food show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsZ3K2HnMeqUJqX3JLR6BBB-zPuLdcQR98lQ-6nrzqfLJBN1UEwJWJidwfr2gdE06ExrY&usqp=CAU" alt="Nature" />
+      </div>
+<div class="gallery-item food show">
+        <img src="https://i.pinimg.com/736x/57/2a/3a/572a3a1b0d435ba077b51f3017470266.jpg" alt="Nature" />
+      </div>
+       <div class="gallery-item food show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ15Zku5TL4_FVdT5WgFaj-96nNTZObP9LN-FzLlwEUvM9csnWe9_14g56IALUqHJ6fn-c&usqp=CAU" alt="Nature" />
+      </div>
+<div class="gallery-item food show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7qDFsmPKLj-s8Db51gMKy5ciQc1eYu2imgqjc8HFS5dYFpeNGU0dp8-3g4rUh23zwNgE&usqp=CAU" alt="Nature" />
+      </div>
+       <div class="gallery-item food show">
+        <img src="https://cdn.mos.cms.futurecdn.net/ufRQWmfPhs9M9ZKpckvHvP-1200-80.jpg" alt="Nature" />
+      </div>
+<div class="gallery-item food show">
+        <img src="https://b.zmtcdn.com/data/pictures/chains/0/1400070/ce0341e58cf96f163101b4dff77ed938.jpg?fit=around|960:500&crop=960:500;," alt="Nature" />
+      </div>
+       <div class="gallery-item food show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuLGCDpOzaXY5i5QiZv-kLdJfhLACOjC5jCg&s" alt="Nature" />
+      </div>
+<div class="gallery-item food show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkhOVfZKvjnY1kppFzCTc-9TbDhbkEpkFGpzWTjQCYtwcRc1dLcpze23Fq6raJRW7CVzc&usqp=CAU" alt="Nature" />
+      </div>
+       <div class="gallery-item food show">
+        <img src="https://ds393qgzrxwzn.cloudfront.net/resize/m500x500/cat1/img/images/0/4eTJ48BfhO.jpg" alt="Nature" />
+      </div>
+<div class="gallery-item food show">
+        <img src="https://rupal-bhatikar.com/wp-content/uploads/2021/08/DSC03727-480x270.jpg" alt="Nature" />
+      </div>
+       <div class="gallery-item food show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlS9Na4Y3OAVnJ8dojNPERu4erNwBCh24gtQ&s" alt="Nature" />
+      </div>
+<div class="gallery-item food show">
+        <img src="https://img.traveltriangle.com/blog/wp-content/uploads/2022/03/Non-Veg-Restaurants-in-Allahabad.jpg" alt="Nature" />
+      </div>
+       <div class="gallery-item food show">
+        <img src="https://thumbs.dreamstime.com/b/assorted-kabab-platter-non-veg-138137383.jpg" alt="Nature" />
+      </div>
+<div class="gallery-item food show">
+        <img src="https://www.healthdigest.com/img/gallery/surprising-side-effects-of-eating-too-much-spicy-food/intro-1618958175.jpg" alt="Nature" />
+      </div>
+       <div class="gallery-item food show">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPD4Qg2zUZxD-qwPUfvJwgGqnILQzSEh0WVTlo1YhIsBEOskI_eBOAyHBrN-bWVI4FhME&usqp=CAU" alt="Nature" />
+      </div>
+  </div>
+
+  <script>
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    const filterContainer = document.querySelector(".gallery-filter");
+    const gallery = document.getElementById("gallery");
+    const galleryItems = Array.from(gallery.children);
+
+    filterContainer.addEventListener("click", (e) => {
+      if (e.target.classList.contains("filter-item")) {
+        filterContainer.querySelector(".active")?.classList.remove("active");
+        e.target.classList.add("active");
+        const filterValue = e.target.getAttribute("data-filter");
+
+        if (filterValue === "all") {
+          const shuffled = shuffle([...galleryItems]);
+          gallery.innerHTML = "";
+          shuffled.forEach(item => {
+            item.classList.remove("hide");
+            gallery.appendChild(item);
+          });
+        } else {
+          galleryItems.forEach(item => {
+            if (item.classList.contains(filterValue)) {
+              item.classList.remove("hide");
+            } else {
+              item.classList.add("hide");
+            }
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

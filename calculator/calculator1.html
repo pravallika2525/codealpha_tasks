@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robot Calculator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        overflow: hidden;
+        display: flex;
+        justify-content:space-evenly;
+        padding: 0px 50px;
+        animation: fadeIn 1s ease-in-out;
+      }
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("https://mathdept.ucr.edu/sites/default/files/styles/hero_slider_large_narrow/public/for-pioneer-scholars-conducting-mathematics-research-is-like-solving-a-puzzle.jpg?h=4d638c8c&itok=HcMylthy");
+        background-size: cover;
+        background-position: center;
+        filter: blur(8px);
+        z-index: -1;
+        transform: scale(1.05);
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .content {
+        margin-top: 400px;
+        width: 900px;
+      }
+
+      .heading {
+        text-align: left;
+        font-size: 25px;
+        font-weight: bold;
+        color: #ffffff;
+        background-color: rgba(0, 0, 0, 0.6);
+        padding: 20px;
+        margin-bottom: 30px;
+        border-radius: 20px;
+        animation: bounce 2s ease;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+      }
+
+      @keyframes bounce {
+        0% {
+          transform: translateY(-100px);
+          opacity: 0;
+        }
+        50% {
+          transform: translateY(10px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .head {
+        width: 150px;
+        height: 120px;
+        background: #222;
+        border-radius: 20px;
+        position: relative;
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .eye {
+        width: 25px;
+        height: 25px;
+        background: white;
+        border-radius: 50%;
+        margin: 0 10px;
+        box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.5);
+        transition: all ease ease-in-out ;
+        animation: eyes 2s infinite ease-in-out;
+      }
+      @keyframes eyes{
+        0%{
+          transform: rotate(0deg) scale(0.8);
+        }
+        100%{
+          transform: rotate(360deg) scale(1.3);
+        }
+      }
+
+      .mouth {
+        position: absolute;
+        bottom: 15px;
+        width: 60px;
+        height: 10px;
+        background: red;
+        border-radius: 5px;
+      }
+
+      .calculator {
+        position: relative;
+        background-color: rgb(8, 8, 19);
+        width: 400px;
+        height: 540px;
+        padding: 45px 20px 40px 40px;
+        border: solid 1px rgb(248, 247, 247);
+        border-radius: 30px;
+        animation: cal 3s ease-out;
+        transition: transform 0.3s ease-in-out;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .arm {
+        position: absolute;
+        top: 120px;
+        width: 60px;
+        height: 20px;
+        background: #444;
+        border-radius: 10px;
+      }
+
+      .arm.left {
+        left: -70px;
+        transform: rotate(20deg);
+      }
+      .arm.right {
+        right: -70px;
+        transform: rotate(-20deg);
+      }
+
+      .hand {
+        width: 35px;
+        height: 35px;
+        background: #222;
+        border-radius: 50%;
+        position: absolute;
+        top: -8px;
+      }
+
+      .arm.left .hand {
+        left: -25px;
+      }
+      .arm.right .hand {
+        right: -25px;
+      }
+
+      .leg {
+        position: absolute;
+        bottom: -60px;
+        width: 40px;
+        height: 80px;
+        background: #444;
+        border-radius: 20px;
+      }
+      .leg.left {
+        left: 80px;
+      }
+      .leg.right {
+        right: 80px;
+      }
+
+      .foot {
+        width: 60px;
+        height: 20px;
+        background: #222222;
+        border-radius: 10px;
+        position: absolute;
+        bottom: -10px;
+        left: -10px;
+      }
+
+      .display input {
+        text-align: right;
+        font-size: 36px;
+        font-weight: bolder;
+        width: 360px;
+        height: 70px;
+        margin-bottom: 22px;
+        margin-left: 10px;
+        border: solid 1px black;
+        border-radius: 15px;
+        box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease-in-out;
+      }
+
+      .button input {
+        padding: 20px;
+        font-size: 30px;
+        width: 80px;
+        height: 70px;
+        border: solid 1px rgb(250, 245, 245);
+        border-radius: 20%;
+        margin-bottom: 25px;
+        margin-left: 10px;
+        cursor: pointer;
+        transition: transform 0.2s ease, background-color 0.3s ease;
+      }
+
+      .button input:hover {
+        transform: scale(1.1);
+        background-color: #07ccd3;
+        color: black;
+      }
+
+      .equal {
+        background-color: green;
+        color: #f0f0f0;
+      }
+      .equal:hover {
+        background-color: darkgreen;
+      }
+
+      .equal1 {
+        background-color: rgb(248, 44, 8);
+        color: #f0f0f0;
+      }
+      .equal1:hover {
+        background-color: rgb(200, 30, 10);
+      }
+      .head {
+        margin-top: 100px;
+        margin-bottom: 20px;
+        margin-left: 150px;
+      }
+      .conatiner {
+        display: flex;
+        margin-left: 600px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <div class="heading">
+        <h1>
+          Hello, I am Robot Calculator 🤖<br />Come Let's Do Some Calculations
+        </h1>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="head">
+        <div class="eye"></div>
+        <div class="eye"></div>
+        <div class="mouth"></div>
+      </div>
+
+      <div class="calculator">
+        <div class="arm left"><div class="hand"></div></div>
+        <div class="arm right"><div class="hand"></div></div>
+
+        
+        <div class="leg left"><div class="foot"></div></div>
+        <div class="leg right"><div class="foot"></div></div>
+
+        <form name="calcForm">
+          <div class="display">
+            <input type="text" name="display" readonly />
+          </div>
+          <div class="button">
+           
+            <input
+              type="button"
+              class="equal1"
+              value="AC"
+              onclick="calcForm.display.value = '' "
+            />
+            <input
+              type="button"
+              class="equal1"
+              value="C"
+              onclick="calcForm.display.value = calcForm.display.value.slice(0, -1)"
+            />
+            <input
+              type="button"
+              class="equal1"
+              value="%"
+              onclick="calcForm.display.value += '%' "
+            />
+            <input
+              type="button"
+              class="equal1"
+              value="/"
+              onclick="calcForm.display.value += '/' "
+            />
+
+            <input
+              type="button"
+              value="7"
+              onclick="calcForm.display.value += '7' "
+            />
+            <input
+              type="button"
+              value="8"
+              onclick="calcForm.display.value += '8' "
+            />
+            <input
+              type="button"
+              value="9"
+              onclick="calcForm.display.value += '9' "
+            />
+            <input
+              type="button"
+              class="equal1"
+              value="*"
+              onclick="calcForm.display.value += '*' "
+            />
+
+            <input
+              type="button"
+              value="4"
+              onclick="calcForm.display.value += '4' "
+            />
+            <input
+              type="button"
+              value="5"
+              onclick="calcForm.display.value += '5' "
+            />
+            <input
+              type="button"
+              value="6"
+              onclick="calcForm.display.value += '6' "
+            />
+            <input
+              type="button"
+              class="equal1"
+              value="-"
+              onclick="calcForm.display.value += '-' "
+            />
+
+            <input
+              type="button"
+              value="1"
+              onclick="calcForm.display.value += '1' "
+            />
+            <input
+              type="button"
+              value="2"
+              onclick="calcForm.display.value += '2' "
+            />
+            <input
+              type="button"
+              value="3"
+              onclick="calcForm.display.value += '3' "
+            />
+            <input
+              type="button"
+              class="equal1"
+              value="+"
+              onclick="calcForm.display.value += '+' "
+            />
+
+            <input
+              type="button"
+              value="00"
+              onclick="calcForm.display.value += '00' "
+            />
+            <input
+              type="button"
+              value="0"
+              onclick="calcForm.display.value += '0' "
+            />
+            <input
+              type="button"
+              value="."
+              onclick="calcForm.display.value += '.' "
+            />
+            <input
+              type="button"
+              value="="
+              class="equal"
+              onclick="evaluateCalc()"
+            />
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function evaluateCalc() {
+        try {
+          calcForm.display.value = eval(calcForm.display.value);
+        } catch {
+          calcForm.display.value = "Error";
+        }
+      }
+    </script>
+  </body>
+</html>

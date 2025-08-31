@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to My Gallery</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh; 
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("https://i.pinimg.com/originals/30/7b/c7/307bc74ce48efcbe26e000735b32bbca.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px); 
+      z-index: -1;
+      transform: scale(1.05); 
+    }
+
+    .welcome-container {
+      text-align: center;
+      color: #030303;
+      animation: fadeIn 2s ease-in-out;
+      z-index: 1;
+    }
+
+    
+    .girl-img {
+      width: 280px;
+      height: auto;
+      animation: float 3s ease-in-out infinite;
+      border-radius: 15px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+    }
+
+    
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: rgb(0, 0, 0);
+      background: linear-gradient(90deg, #80f0ff, #7ec2ce, #68c8c8);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+   
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-container">
+    <img src="girl.png" alt="Girl holding gallery" class="girl-img">
+    <div>
+      <a href="index.html" class="btn">✨ Click Here to See My Gallery ✨</a>
+    </div>
+  </div>
+</body>
+</html>

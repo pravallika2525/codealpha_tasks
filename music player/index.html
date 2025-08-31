@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Music Player</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      display: flex;
+      margin-left: 200px;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+     
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("bg.png");
+      background-size: cover;
+      background-position: center;
+      filter: blur(3px); 
+      z-index: -1;
+      transform: scale(1.05); 
+    }
+
+    .player {
+      background: transparent;
+      padding: 20px;
+      border-radius: 20px;
+      width: 600px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      animation: fadeIn 1s ease-in;
+     
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform: scale(0.9);}
+      to {opacity:1; transform: scale(1);}
+    }
+
+    img.cover {
+      width: 500px;
+      height: 300px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      animation: rotate 15s linear infinite paused;
+      object-fit: cover;
+    }
+    img.cover.playing {
+      animation-play-state: running;
+    }
+
+    h3 { margin: 5px 0; }
+
+    .controls button {
+      margin: 5px;
+      padding: 10px 14px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50%;
+      background: #000000;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .controls button:hover {
+      transform: scale(1.2);
+    }
+
+    .progress {
+      width: 100%;
+      margin: 10px 0;
+    }
+    input[type=range] { width: 100%; }
+
+    .volume {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .volume-icon {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      transition: transform 0.3s;
+    }
+    .volume-icon.pulse {
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    
+    .playlist {
+      margin-top: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 8px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .playlist::-webkit-scrollbar { display: none; }
+
+    .track {
+      display: grid;
+      grid-template-columns: 30px 50px 1fr 100px;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .track:hover {
+      background: rgba(255,255,255,0.15);
+    }
+    .track.active {
+      background: linear-gradient(135deg, #0f0400, #0c0b0b);
+      font-weight: 700;
+    }
+    .track .number {
+      font-size: 14px;
+      opacity: 0.7;
+    }
+    .track .thumb {
+      width: 45px;
+      height: 45px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+    .track .info {
+      display: flex;
+      flex-direction: column;
+    }
+    .track .title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .track .artist {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    .track .album {
+      font-size: 13px;
+      opacity: 0.7;
+      text-align: right;
+    }
+
+    
+    .playlist-heading {
+      margin-top: 15px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+     
+  <div class="player">
+     <h1 class="playlist-heading">My Playlist</h1>
+    <img id="cover" class="cover" src="" alt="cover">
+    <h3 id="title">Song Title</h3>
+
+    <div class="controls">
+      <button id="prevBtn">⏮</button>
+      <button id="playBtn">▶</button>
+      <button id="nextBtn">⏭</button>
+    </div>
+
+    <input type="range" id="progress" class="progress" value="0" min="0" max="100">
+
+    <div class="volume">
+      <img id="volumeIcon" class="volume-icon" src="https://cdn-icons-png.flaticon.com/512/727/727269.png" alt="volume">
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.8">
+    </div>
+
+    <label style="font-size:20px;">
+      <input type="checkbox" id="autoplayToggle"> Autoplay
+    </label>
+
+    
+  
+
+    <div class="playlist" id="playlist"></div>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+
+  <script>
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const progress = document.getElementById("progress");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const volumeIcon = document.getElementById("volumeIcon");
+    const autoplayToggle = document.getElementById("autoplayToggle");
+    const cover = document.getElementById("cover");
+    const title = document.getElementById("title");
+    const playlistDiv = document.getElementById("playlist");
+
+    let currentIndex = 0;
+
+    const sources = [
+      {
+        src: "timeto.mp3",
+        title: "Time To Party",
+        artist: "Kousalya",
+        cover: "https://i.ytimg.com/vi/mIFFp309QmQ/maxresdefault.jpg"
+      },
+      {
+        src: "kevvukeka.mp3",
+        title: "Kevvu Keka",
+        artist: "Priya Hemesh",
+        cover: "https://i.ytimg.com/vi/PBYy39uxn50/hq720.jpg"
+      },
+      {
+        src: "ganga.mp3",
+        title: "Melikalu Thiruguthunte",
+        artist: "Priya Hemesh, Muralidhar",
+        cover: "https://sund-images.sunnxt.com/27769/960x540_e6a41cfe-99a2-452a-8fc4-91f7a416b785.jpg"
+      },
+      {
+        src: "matavinali.mp3",
+        title: "Mata Vinali",
+        artist: "Kousalya",
+        cover: "https://i.ytimg.com/vi/7AopDZEVIQ0/maxresdefault.jpg"
+      },
+      {
+        src: "panja.mp3",
+        title: "Panja",
+        artist: "Devi Sri Prasad, Priya Hemesh",
+        cover: "https://sund-images.sunnxt.com/7359/640x360_Panjaa_7359_66a45cfd-c6c8-404b-a919-f3c46a30bf63.jpg"
+      },
+      {
+        src: "tauba.mp3",
+        title: "Tauba",
+        artist: "Devi Sri Prasad, Priya Hemesh",
+        cover: "https://i.ytimg.com/vi/p0xEAPemgLs/hqdefault.jpg"
+      },
+      {
+        src: "lala.mp3",
+        title: "La La Bheemla",
+        artist: "Devi Sri Prasad, Priya Hemesh",
+        cover: "https://i.ytimg.com/vi/S48gKb6CKkk/maxresdefault.jpg"
+      }
+    ];
+
+    function renderPlaylist() {
+      playlistDiv.innerHTML = "";
+      sources.forEach((track, i) => {
+        const trackDiv = document.createElement("div");
+        trackDiv.classList.add("track");
+        if (i === currentIndex) trackDiv.classList.add("active");
+
+        trackDiv.innerHTML = `
+          <span class="number">${i + 1}</span>
+          <img src="${track.cover}" class="thumb">
+          <div class="info">
+            <div class="title">${track.title}</div>
+            <div class="artist">${track.artist}</div>
+          </div>
+        `;
+
+        trackDiv.onclick = () => { loadTrack(i); playTrack(); };
+        playlistDiv.appendChild(trackDiv);
+      });
+    }
+
+    function loadTrack(i) {
+      const allTracks = document.querySelectorAll(".track");
+      if (allTracks[currentIndex]) allTracks[currentIndex].classList.remove("active");
+
+      currentIndex = (i + sources.length) % sources.length;
+
+      if (allTracks[currentIndex]) allTracks[currentIndex].classList.add("active");
+
+      audio.src = sources[currentIndex].src;
+      cover.src = sources[currentIndex].cover;
+      title.textContent = sources[currentIndex].title;
+    }
+
+    function playTrack() {
+      audio.play();
+      playBtn.textContent = "⏸";
+      cover.classList.add("playing");
+      volumeIcon.classList.add("pulse");
+    }
+
+    function pauseTrack() {
+      audio.pause();
+      playBtn.textContent = "▶";
+      cover.classList.remove("playing");
+      volumeIcon.classList.remove("pulse");
+    }
+
+    playBtn.onclick = () => audio.paused ? playTrack() : pauseTrack();
+    nextBtn.onclick = () => { loadTrack(currentIndex + 1); playTrack(); };
+    prevBtn.onclick = () => { loadTrack(currentIndex - 1); playTrack(); };
+
+    audio.addEventListener("timeupdate", () => {
+      progress.value = (audio.currentTime / audio.duration) * 100 || 0;
+    });
+    progress.oninput = () => {
+      audio.currentTime = (progress.value / 100) * audio.duration;
+    };
+
+    volumeSlider.oninput = () => {
+      audio.volume = volumeSlider.value;
+      updateVolumeIcon(volumeSlider.value);
+    };
+
+    function updateVolumeIcon(value) {
+      volumeIcon.classList.remove("pulse");
+      if (value == 0) {
+        volumeIcon.src = "https://cdn-icons-png.flaticon.com/512/565/565313.png";
+      } else if (value < 0.4) {
+        volumeIcon.src = "https://cdn-icons-png.flaticon.com/512/727/727245.png";
+        volumeIcon.classList.add("pulse");
+      } else if (value < 0.8) {
+        volumeIcon.src = "https://cdn-icons-png.flaticon.com/512/727/727269.png";
+        volumeIcon.classList.add("pulse");
+      } else {
+        volumeIcon.src = "https://cdn-icons-png.flaticon.com/512/727/727240.png";
+        volumeIcon.classList.add("pulse");
+      }
+    }
+
+    audio.onended = () => {
+      if (autoplayToggle.checked) {
+        loadTrack(currentIndex + 1);
+        playTrack();
+      } else {
+        pauseTrack();
+      }
+    };
+
+    renderPlaylist();
+    loadTrack(currentIndex);
+    audio.volume = volumeSlider.value;
+    updateVolumeIcon(volumeSlider.value);
+  </script>
+</body>
+</html>
